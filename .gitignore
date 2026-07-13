@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Jittor
+.cache/
+jittor_cache/
+
+# Experiment outputs
+checkpoints/
+checkpoint/
+outputs/
+runs/
+wandb/
+vis/
+pretrained/
+
+# Datasets and generated pseudo labels
+/datasets/
+/data/
+pseudo_*/
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# System files
+.DS_Store

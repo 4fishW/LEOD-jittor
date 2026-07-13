@@ -1,0 +1,35 @@
+experiment:
+  name: gen1_supervised_rvt_s
+  seed: 42
+
+dataset:
+  name: gen1
+  root: datasets/gen1
+  split: train
+  image_size: [240, 304]
+  num_bins: 10
+  label_ratio: 0.01
+  sampling: sparse
+
+model:
+  name: rnndet
+  backbone: rvt
+  size: small
+  num_classes: 2
+
+training:
+  batch_size: 8
+  max_steps: 200000
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  checkpoint_dir: checkpoints/gen1_supervised_rvt_s
+
+evaluation:
+  batch_size: 16
+  confidence_threshold: 0.001
+  nms_threshold: 0.5
+
+pseudo_label:
+  confidence_threshold: 0.01
+  tta: true
+  tracking_filter: true
